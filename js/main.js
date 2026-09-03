@@ -113,15 +113,37 @@ document.addEventListener('DOMContentLoaded', function () {
     var lbClose = lightbox.querySelector('.lightbox-close');
 
     document.querySelectorAll('[data-lightbox-item]').forEach(function (item) {
-      item.addEventListener('click', function () {
-        var title = item.getAttribute('data-title') || '';
-        var cap   = item.getAttribute('data-caption') || '';
-        lbTitle.textContent = title;
-        lbCap.textContent = cap;
-        lightbox.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      });
-    });
+  item.addEventListener('click', function () {
+    var title = item.getAttribute('data-title') || '';
+    var cap   = item.getAttribute('data-caption') || '';
+    lbTitle.textContent = title;
+    lbCap.textContent = cap;
+
+    // Sync the lightbox photo with whatever is actually inside the
+    // clicked tile — a real <img> if one has been added, otherwise
+    // fall back to that tile's placeholder art style so the lightbox
+    // never shows a mismatched/generic image.
+    var mediaEl = lbBody.querySelector('.lightbox-media');
+    var realImg = item.querySelector('img');
+    if (realImg) {
+      mediaEl.className = 'lightbox-media';
+      mediaEl.innerHTML = '<img src="' + realImg.getAttribute('src') + '" alt="' + (realImg.getAttribute('alt') || title).replace(/"/g, '&quot;') + '">';
+    } else {
+      var sourcePh = item.querySelector('.ph');
+      var artClass = 'art-1';
+      if (sourcePh) {
+        sourcePh.classList.forEach(function (c) {
+          if (c.indexOf('art-') === 0) artClass = c;
+        });
+      }
+      mediaEl.className = 'lightbox-media ph ' + artClass;
+      mediaEl.innerHTML = '<div class="ph-label"><span class="ph-icon">🖼</span>' + title + '</div>';
+    }
+
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
 
     function closeLb() {
       lightbox.classList.remove('open');
