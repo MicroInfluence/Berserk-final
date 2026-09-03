@@ -24,6 +24,33 @@ document.addEventListener('DOMContentLoaded', function () {
         toggle.classList.remove('open');
       });
     });
+      /* ---------- Hide navbar on scroll down, reveal on scroll up ---------- */
+  var navbar = document.querySelector('.navbar');
+  if (navbar) {
+    var lastScrollY = window.scrollY;
+    var ticking = false;
+
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var currentY = window.scrollY;
+        var navLinksEl = document.querySelector('.nav-links');
+        var menuIsOpen = navLinksEl && navLinksEl.classList.contains('open');
+
+        if (currentY < 80 || menuIsOpen) {
+          navbar.classList.remove('nav-hidden');       // always show near the top / while menu is open
+        } else if (currentY > lastScrollY) {
+          navbar.classList.add('nav-hidden');           // scrolling down → hide
+        } else {
+          navbar.classList.remove('nav-hidden');        // scrolling up → show
+        }
+
+        lastScrollY = currentY;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
   }
 
   /* ---------- Active link highlighting ---------- */
