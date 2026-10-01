@@ -494,7 +494,9 @@ h1,h2,h3,h4{
   text-align:center;
   isolation:isolate;
 }
-.hero .container{ position:relative; }
+.hero .container{ position:relative;
+                  z-index: 2
+}
 .hero .container::before, .hero .container::after{
   content:"";
   position:absolute;
@@ -513,18 +515,13 @@ h1,h2,h3,h4{
     radial-gradient(750px 520px at 92% 92%, rgba(255,107,61,.12), transparent 60%),
     var(--black);
 }
-.hero-bg::after{
-  content:"";
-  position:absolute; inset:0;
-  background-image: linear-gradient(rgba(255,195,0,.045) 1px, transparent 1px),
-                     linear-gradient(90deg, rgba(255,195,0,.045) 1px, transparent 1px);
-  background-size: 46px 46px;
-  mask-image: radial-gradient(circle at 50% 20%, black, transparent 72%);
-  animation: grid-drift 24s linear infinite;
-}
-@keyframes grid-drift{
-  from{ background-position: 0 0, 0 0; }
-  to{ background-position: 46px 92px, 46px 92px; }
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: blur(3px) brightness(.3) saturate(120%);
 }
 .hero-bg::before{
   content:"";
@@ -559,19 +556,28 @@ h1,h2,h3,h4{
   border: 2px dashed rgba(255,195,0,.08);
   animation: spin 44s linear infinite;
 }
-.hero-champion-bg{
-  position:absolute; inset:0;
-  z-index:-3;
-  background:
-    radial-gradient(ellipse 55% 45% at 50% 25%, rgba(255,195,0,.2), transparent 65%),
-    radial-gradient(ellipse 50% 40% at 85% 85%, rgba(255,107,61,.16), transparent 65%),
-    radial-gradient(ellipse 40% 35% at 10% 75%, rgba(255,195,0,.08), transparent 60%),
-    conic-gradient(from 140deg at 30% 60%, #1c1600, #050506 40%, #200e05 70%, #050506);
-  filter: blur(42px) saturate(120%);
+.hero-champion-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Puts it safely behind your text content */
+  overflow: hidden;
+  filter: blur(2px) brightness(.2) saturate(100%); 
   transform: scale(1.15);
   opacity: .9;
   animation: champion-bg-drift 18s ease-in-out infinite alternate;
 }
+
+.hero-champion-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  object-position: center;
+  display: block;
+}
+
 @keyframes champion-bg-drift{
   from{ transform: scale(1.15) translate(0,0); }
   to{ transform: scale(1.2) translate(-1.5%, 1%); }
