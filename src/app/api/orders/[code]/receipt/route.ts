@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCloudflareEnv, getEnvVar } from "@/lib/cloudflare";
 import { getRuntimeAppUrl, sendTransactionalEmail } from "@/lib/email";
+import { storeMediaFile } from "@/lib/media-storage";
 import { generateMediaKey, validateUploadedFileBytes } from "@/lib/media-validation";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { cleanText } from "@/lib/sanitize";
@@ -24,10 +25,10 @@ export async function POST(
     return NextResponse.json({ error: "Invalid order code." }, { status: 400 });
   }
 
-  const { db, bucket } = await getCloudflareEnv();
-  if (!db || !bucket) {
+  const { db } = await getCloudflareEnv();
+  if (!db) {
     return NextResponse.json(
-      { error: "Storage or database binding unavailable." },
+      { error: "Database binding unavailable." },
       { status: 503 }
     );
   }
@@ -66,11 +67,7 @@ export async function POST(
   }
 
   const key = generateMediaKey("receipts", validation.ext);
-  await bucket.put(key, buffer, {
-    httpMetadata: {
-      contentType: validation.mime,
-    },
-  });
+  await storeMediaFile(db, key, validation.mime, buffer);
 
   const now = new Date().toISOString();
   await db

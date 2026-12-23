@@ -7,7 +7,7 @@ export interface MediaValidationResult {
   error?: string;
 }
 
-const MAX_UPLOAD_BYTES = 6 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
 const SERVE_KEY_RE = /^(receipts|uploads)\/[a-f0-9]{24,32}\.(jpg|png|webp|avif|pdf)$/;
 
 const POLYGLOT_HTML_PATTERNS = [
@@ -89,7 +89,7 @@ export function validateUploadedFileBytes(bytes: Uint8Array, allowPdf: boolean):
     return { ok: false, error: "Uploaded file is empty." };
   }
   if (bytes.byteLength > MAX_UPLOAD_BYTES) {
-    return { ok: false, error: "File exceeds maximum 6 MB upload limit." };
+    return { ok: false, error: "File exceeds maximum 3 MB upload limit." };
   }
 
   const detected = detectMagicType(bytes);

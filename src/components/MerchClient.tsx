@@ -366,7 +366,7 @@ export function MerchClient() {
                 </h4>
                 <p className="text-sm text-[#9fa3b0]">
                   Include order code <strong>{createdOrder.orderCode}</strong> in your transfer
-                  narration, then upload your payment screenshot or PDF receipt (max 6 MB).
+                  narration, then upload your payment screenshot or PDF receipt (max 3 MB).
                 </p>
 
                 <div className="grid gap-4 sm:grid-cols-2">

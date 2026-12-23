@@ -23,12 +23,6 @@
       "database_id": "c2221195-b694-4605-ae6b-2e43a4628017"
     }
   ],
-  "r2_buckets": [
-    {
-      "binding": "MEDIA_BUCKET",
-      "bucket_name": "berserk-generation-media"
-    }
-  ],
   "observability": {
     "enabled": true,
     "traces": {

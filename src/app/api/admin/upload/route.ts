@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { getCloudflareEnv } from "@/lib/cloudflare";
+import { storeMediaFile } from "@/lib/media-storage";
 import { generateMediaKey, validateUploadedFileBytes } from "@/lib/media-validation";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -19,9 +20,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const { bucket } = await getCloudflareEnv();
-  if (!bucket) {
-    return NextResponse.json({ error: "R2 storage binding unavailable." }, { status: 503 });
+  const { db } = await getCloudflareEnv();
+  if (!db) {
+    return NextResponse.json({ error: "Database binding unavailable." }, { status: 503 });
   }
 
   let formData: FormData;
@@ -43,11 +44,7 @@ export async function POST(request: Request) {
   }
 
   const key = generateMediaKey("uploads", validation.ext);
-  await bucket.put(key, bytes, {
-    httpMetadata: {
-      contentType: validation.mime,
-    },
-  });
+  await storeMediaFile(db, key, validation.mime, bytes);
 
   return NextResponse.json({ ok: true, url: `/api/media/${key}` }, { status: 201 });
 }

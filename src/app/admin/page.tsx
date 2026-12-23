@@ -211,7 +211,7 @@ export default function AdminPage() {
       setStatusMsg(data.error ?? "Image upload failed.");
       return null;
     }
-    setStatusMsg("Image uploaded to R2 storage.");
+    setStatusMsg("Image uploaded.");
     return data.url;
   };
 

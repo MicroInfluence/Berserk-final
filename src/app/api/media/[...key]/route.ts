@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { getCloudflareEnv } from "@/lib/cloudflare";
+import { loadMediaFile } from "@/lib/media-storage";
 import { getServeMimeFromKey, isValidServingKey } from "@/lib/media-validation";
 
 export async function GET(
@@ -27,13 +28,13 @@ export async function GET(
     }
   }
 
-  const { bucket } = await getCloudflareEnv();
-  if (!bucket) {
+  const { db } = await getCloudflareEnv();
+  if (!db) {
     return new NextResponse("Storage unavailable", { status: 503 });
   }
 
-  const obj = await bucket.get(fullKey);
-  if (!obj) {
+  const bytes = await loadMediaFile(db, fullKey);
+  if (!bytes) {
     return new NextResponse("Not Found", { status: 404 });
   }
 
@@ -51,5 +52,8 @@ export async function GET(
     headers.set("Cache-Control", "public, max-age=31536000, immutable");
   }
 
-  return new NextResponse(obj.body, { status: 200, headers });
+  return new NextResponse(new Blob([bytes.buffer as ArrayBuffer], { type: mime }), {
+    status: 200,
+    headers,
+  });
 }
