@@ -1,0 +1,38 @@
+{
+  "name": "berserk-generation",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack && opennextjs-cloudflare build --skipBuild",
+    "build:next": "next build --webpack",
+    "cf:typegen": "wrangler types --include-runtime=false",
+    "db:migrate:local": "wrangler d1 execute berserk-generation-db --local --file=./db/schema.sql",
+    "db:seed:local": "wrangler d1 execute berserk-generation-db --local --file=./db/seed.sql",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "lucide-react": "^1.61.0",
+    "next": "^16.4.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.15",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.4.3",
+    "postcss": "^8.5.31",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "wrangler": "^4.156.0"
+  }
+}

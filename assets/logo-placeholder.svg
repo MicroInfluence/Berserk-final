@@ -1,5 +1,0 @@
-<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="60" cy="60" r="56" fill="#0c0c0f" stroke="#ffc300" stroke-width="4"/>
-  <circle cx="60" cy="60" r="46" fill="none" stroke="#ffc300" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
-  <text x="60" y="72" font-family="Bebas Neue, Arial, sans-serif" font-size="42" fill="#ffc300" text-anchor="middle">BG</text>
-</svg>

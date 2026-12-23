@@ -1,0 +1,55 @@
+import { NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/auth";
+import { getCloudflareEnv } from "@/lib/cloudflare";
+import { getServeMimeFromKey, isValidServingKey } from "@/lib/media-validation";
+
+export async function GET(
+  _request: Request,
+  context: { params: Promise<{ key: string[] }> }
+) {
+  const { key: segments } = await context.params;
+  const fullKey = segments.join("/");
+
+  if (!isValidServingKey(fullKey)) {
+    return new NextResponse("Not Found", { status: 404 });
+  }
+
+  const mime = getServeMimeFromKey(fullKey);
+  if (!mime) {
+    return new NextResponse("Not Found", { status: 404 });
+  }
+
+  const isPrivateReceipt = fullKey.startsWith("receipts/");
+  if (isPrivateReceipt) {
+    const admin = await requireAdmin();
+    if (!admin) {
+      return new NextResponse("Unauthorized", { status: 401 });
+    }
+  }
+
+  const { bucket } = await getCloudflareEnv();
+  if (!bucket) {
+    return new NextResponse("Storage unavailable", { status: 503 });
+  }
+
+  const obj = await bucket.get(fullKey);
+  if (!obj) {
+    return new NextResponse("Not Found", { status: 404 });
+  }
+
+  const headers = new Headers();
+  headers.set("Content-Type", mime);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Content-Security-Policy", "default-src 'none'; sandbox");
+  headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Referrer-Policy", "no-referrer");
+
+  if (isPrivateReceipt) {
+    headers.set("Cache-Control", "private, no-store");
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  } else {
+    headers.set("Cache-Control", "public, max-age=31536000, immutable");
+  }
+
+  return new NextResponse(obj.body, { status: 200, headers });
+}

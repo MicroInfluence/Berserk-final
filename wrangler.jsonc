@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "berserk-generation",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-22",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "berserk-generation"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "berserk-generation-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "berserk-generation-media"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "APP_URL": "https://www.berserkgeneration.com",
+    "ADMIN_EMAIL": "generationberserk@gmail.com",
+    "ADMIN_ALERT_EMAIL": "generationberserk@gmail.com",
+    "BANK_NAME": "First Bank",
+    "BANK_ACCOUNT_NUMBER": "3145459595",
+    "BANK_ACCOUNT_NAME": "Anyanwu Peter"
+  }
+}
