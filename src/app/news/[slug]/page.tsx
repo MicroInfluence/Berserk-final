@@ -16,7 +16,8 @@ type ArticleBlock =
   | { type: "paragraph"; text: string };
 
 function parseArticleContent(raw: string): ArticleBlock[] {
-  const chunks = raw
+  const normalized = raw.replace(/\\n/g, "\n");
+  const chunks = normalized
     .split(/\n\s*\n/)
     .map((chunk) => chunk.trim())
     .filter(Boolean);
@@ -60,7 +61,9 @@ function parseArticleContent(raw: string): ArticleBlock[] {
           .join("\n")
           .trim();
 
-        if (lineText.startsWith("-- ")) {
+        if (lineText.startsWith("~ ")) {
+          attribution = lineText.slice(2).trim();
+        } else if (lineText.startsWith("-- ")) {
           attribution = lineText.slice(3).trim();
         } else if (lineText) {
           quoteParagraphs.push(lineText);

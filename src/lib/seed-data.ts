@@ -613,7 +613,7 @@ export const SEED_NEWS: NewsPost[] = [
       "> Another important motivation is the growing global gaming industry, which has created opportunities in game development, animation, graphics design, software engineering, broadcasting, digital content creation and professional esports.",
       "> I want our students to understand that technology can be more than something they consume; it can become something they create, manage and build careers around.",
       "> I strongly believe that education should not merely prepare children for the world as it exists today; it should equip them with the knowledge, skills and mindset to thrive in the world that is coming. That is the philosophy behind introducing Gaming and Esports into our school's curriculum.\"",
-      "> -- Mr. Wisdom, Principal, Leads College",
+      "> ~ Mr. Wisdom, Principal, Leads College",
       "The principal's remarks reflect an educational philosophy that closely aligns with Berserk Generation's broader mission: creating an environment where young people can discover, develop and pursue opportunities within the gaming industry.",
       "The participation of over 100 students in the first examination represents an encouraging beginning and a foundation upon which further gaming and esports education initiatives can be developed.",
       "## Building More Than Champions: Empowering the Next Generation",
