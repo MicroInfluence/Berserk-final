@@ -48,7 +48,7 @@ export function NewsFeedClient({ posts }: { posts: NewsPost[] }) {
             <img
               src={featured.cover_image ?? "/images/hero-detty-royale.jpg"}
               alt={featured.title}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
           </div>
           <div className="flex flex-col justify-center p-7 lg:p-10">
@@ -91,7 +91,7 @@ export function NewsFeedClient({ posts }: { posts: NewsPost[] }) {
                 src={post.cover_image ?? "/images/story-berserk-up.jpg"}
                 alt={post.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
             </div>
             <div className="flex flex-1 flex-col justify-between p-6">
